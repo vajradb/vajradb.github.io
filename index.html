@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VajraDB: open-source time-series historian</title>
+<meta name="description" content="VajraDB is an open-source time-series historian for industrial data. Store the signal. Bound the error.">
+<meta property="og:title" content="VajraDB">
+<meta property="og:description" content="Store the signal. Bound the error.">
+<meta property="og:image" content="https://vajradb.github.io/vajradb/assets/social-preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<!-- The logo lives in the main repo; its docs workflow publishes assets/ under /vajradb/. -->
+<link rel="icon" href="/vajradb/assets/logo-small.svg" type="image/svg+xml">
+<link rel="icon" href="/vajradb/assets/logo-small.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap">
+<style>
+  :root {
+    --bg: #062a2d; --panel: #08353a; --grid: #0d4046; --line: #135058; --line-strong: #1d6670;
+    --text: #cbd5e1; --bright: #f8fafc; --muted: #94a3b8; --faint: #8fb3b5;
+    --teal: #2dd4bf; --amber: #f59e0b; --amber-hover: #fbbf24;
+    --mono: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+    --sans: system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--mono); }
+  a { color: var(--amber); }
+  a:hover { color: var(--amber-hover); }
+  a:focus-visible { outline: 2px solid var(--amber); outline-offset: 3px; }
+  .wrap { max-width: 1200px; margin: 0 auto; padding: 0 32px; }
+
+  header { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px; padding: 20px 0; border-bottom: 1px solid var(--line); font-size: 14px; }
+  .brand { display: flex; align-items: center; gap: 10px; color: var(--bright); font-weight: 700; font-size: 17px; text-decoration: none; }
+  .brand img { width: 30px; height: 30px; }
+  nav { display: flex; gap: 4px; }
+  nav a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; color: var(--text); text-decoration: none; }
+
+  .hero { padding: 72px 0 36px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 22px; }
+  h1 { margin: 0; max-width: 900px; font-size: clamp(34px, 6vw, 50px); line-height: 1.12; font-weight: 700; letter-spacing: -0.01em; color: var(--bright); }
+  .lede { margin: 0; max-width: 640px; font-family: var(--sans); font-size: 18px; line-height: 1.6; color: var(--muted); }
+  .actions { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; padding-top: 6px; }
+  .btn { display: inline-flex; align-items: center; min-height: 48px; padding: 0 24px; border-radius: 2px; text-decoration: none; }
+  .btn-primary { background: var(--amber); color: var(--bg); font-weight: 700; }
+  .btn-primary:hover { background: var(--amber-hover); color: var(--bg); }
+  .btn-ghost { border: 1px solid var(--line-strong); color: #e2e8f0; }
+
+  figure { margin: 0; border: 1px solid var(--line); background: var(--panel); }
+  .bar { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; padding: 12px 18px; font-size: 12px; color: var(--muted); }
+  .bar:first-child { border-bottom: 1px solid var(--line); }
+  .bar:last-child { border-top: 1px solid var(--line); justify-content: flex-start; gap: 28px; }
+  .plot { padding: 18px; background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px); background-size: 100% 44px, 80px 100%; }
+  .plot svg { display: block; width: 100%; height: auto; }
+  .teal { color: var(--teal); } .amber { color: var(--amber); }
+
+  .docs { margin-top: 56px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); }
+  .docs a { display: flex; flex-direction: column; gap: 10px; padding: 26px; background: var(--bg); color: #e2e8f0; text-decoration: none; }
+  .docs a:hover { background: var(--panel); color: #e2e8f0; }
+  .docs .path { font-size: 12px; color: var(--teal); }
+  .docs strong { font-size: 18px; }
+  .docs span:last-child { font-family: var(--sans); font-size: 15px; line-height: 1.5; color: var(--muted); }
+
+  .status { margin: 28px 0 0; font-size: 13px; color: var(--muted); }
+  footer { margin-top: 72px; padding: 22px 0 40px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; font-size: 13px; color: var(--faint); }
+  footer a { color: var(--faint); text-decoration: none; }
+
+  @media (max-width: 720px) {
+    .wrap { padding: 0 20px; }
+    .hero { padding-top: 48px; }
+    .docs { grid-template-columns: minmax(0, 1fr); }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <a class="brand" href="/"><img src="/vajradb/assets/logo-small.svg" alt="">VajraDB</a>
+  <nav>
+    <a href="/vajradb/">[ docs ]</a>
+    <a href="https://github.com/vajradb/vajradb">[ github ]</a>
+  </nav>
+</header>
+
+<main>
+<section class="hero">
+  <h1>Store the signal. Bound the error.</h1>
+  <p class="lede">Open source. One series per tag, compressed to the error each tag allows, in open files.</p>
+  <div class="actions">
+    <a class="btn btn-primary" href="/vajradb/">&gt; read the docs</a>
+    <a class="btn btn-ghost" href="https://github.com/vajradb/vajradb">github</a>
+  </div>
+</section>
+
+<figure>
+  <div class="bar"><span><span class="teal">●</span> TAG  plant/line2/TI-101   (illustration)</span><span>MODE bounded · INTERP linear</span></div>
+  <div class="plot">
+    <!-- ponytail: hand-drawn illustration, not real data; regenerate if the codec's look changes -->
+    <svg viewBox="-10 0 980 220" role="img" aria-label="A noisy sensor trace, the error band around the stored line, and the few points kept">
+      <polygon points="0,98 108,29 216,76 334,42 539,178 582,144 777,127 820,126 928,28 960,31 960,51 928,48 820,146 777,147 582,164 539,198 334,62 216,96 108,49 0,118" fill="#2dd4bf" fill-opacity="0.10"/>
+      <polyline points="0,108 11,97 22,93 32,78 43,75 54,66 65,58 76,58 86,50 97,53 108,49 119,50 129,55 140,62 151,58 162,63 173,70 183,76 194,75 205,75 216,82 227,73 237,81 248,74 259,71 270,68 280,68 291,70 302,62 313,65 324,64 334,62 345,65 356,63 367,67 378,74 388,85 399,90 410,97 421,109 431,117 442,125 453,140 464,147 475,151 485,161 496,166 507,174 518,176 529,173 539,180 550,170 561,170 572,170 582,160 593,160 604,151 615,153 626,150 636,144 647,145 658,137 669,140 680,139 690,139 701,139 712,144 723,147 733,144 744,147 755,141 766,148 777,146 787,147 798,142 809,131 820,126 831,122 841,108 852,103 863,91 874,82 884,72 895,71 906,56 917,51 928,46 938,47 949,36 960,39" fill="none" stroke="#2dd4bf" stroke-opacity="0.55" stroke-width="1.5"/>
+      <polyline points="0,108 108,39 216,86 334,52 539,188 582,154 777,137 820,136 928,38 960,41" fill="none" stroke="#f59e0b" stroke-width="2.5" stroke-linejoin="round"/>
+      <g fill="#f59e0b"><circle cx="0" cy="108" r="4"/><circle cx="108" cy="39" r="4"/><circle cx="216" cy="86" r="4"/><circle cx="334" cy="52" r="4"/><circle cx="539" cy="188" r="4"/><circle cx="582" cy="154" r="4"/><circle cx="777" cy="137" r="4"/><circle cx="820" cy="136" r="4"/><circle cx="928" cy="38" r="4"/><circle cx="960" cy="41" r="4"/></g>
+    </svg>
+  </div>
+  <figcaption class="bar"><span><span class="teal">—</span> raw</span><span><span class="teal">▒</span> ±dev band</span><span><span class="amber">●—</span> stored</span></figcaption>
+</figure>
+
+<section class="docs" aria-label="Documentation">
+  <a href="/vajradb/design.html"><span class="path">/docs/design</span><strong>How it fits together</strong><span>Data model, storage, queries, deployment.</span></a>
+  <a href="/vajradb/compression.html"><span class="path">/docs/compression</span><strong>The codecs and their bound</strong><span>What is kept, why, and measured results.</span></a>
+  <a href="https://github.com/vajradb/vajradb/blob/main/CONTRIBUTING.md"><span class="path">/contributing</span><strong>Build and send changes</strong><span>Building, testing, the DCO sign-off.</span></a>
+</section>
+
+<p class="status"><span class="amber">STATUS</span> early development — <a href="/vajradb/">see the docs</a> for what exists today</p>
+</main>
+
+<footer>
+  <span>vajradb · apache-2.0</span>
+  <a href="https://github.com/vajradb">github.com/vajradb</a>
+</footer>
+
+</div>
+</body>
+</html>
