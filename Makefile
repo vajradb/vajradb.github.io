@@ -10,7 +10,7 @@ SITE := $(or $(TMPDIR),/tmp)/vajradb-site
 serve:
 	cd $(BOOK_REPO) && mdbook build && rm -rf target/book/assets && cp -r assets target/book/assets
 	mkdir -p $(SITE)
-	ln -sfn $(CURDIR)/index.html $(SITE)/index.html
+	for f in index.html style.css docs; do ln -sfn $(CURDIR)/$$f $(SITE)/$$f; done
 	ln -sfn $(abspath $(BOOK_REPO))/target/book $(SITE)/vajradb
 	@echo "http://localhost:$(PORT)"
 	python3 -m http.server $(PORT) -d $(SITE)
