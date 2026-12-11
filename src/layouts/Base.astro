@@ -1,0 +1,43 @@
+---
+import '../styles/site.css';
+
+interface Props { title: string; description?: string; section?: 'docs' }
+const { title, description = 'VajraDB is an open-source time-series historian for industrial data. Store the signal. Bound the error.', section } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+---
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{title}</title>
+<meta name="description" content={description}>
+<link rel="canonical" href={canonical}>
+<meta property="og:title" content={title}>
+<meta property="og:description" content={description}>
+<meta property="og:image" content={new URL('/assets/social-preview.png', Astro.site)}>
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/logo-small.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/logo-small.png" type="image/png">
+<link rel="sitemap" href="/sitemap-index.xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap">
+</head>
+<body>
+<div class="wrap">
+<header>
+  <a class="brand" href="/"><img src="/assets/logo-small.svg" alt="">VajraDB</a>
+  <nav>
+    <a href="/docs/" aria-current={section === 'docs' ? 'page' : undefined}>[ docs ]</a>
+    <a href="https://github.com/vajradb/vajradb">[ github ]</a>
+  </nav>
+</header>
+<slot />
+<footer>
+  <span>vajradb · apache-2.0</span>
+  <a href="https://github.com/vajradb">github.com/vajradb</a>
+</footer>
+</div>
+</body>
+</html>

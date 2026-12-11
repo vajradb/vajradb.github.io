@@ -1,0 +1,49 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { readSummary, REPO_URL } from '../../repo.mjs';
+
+// One page per entry in SUMMARY.md, in its order, so the outline decides what is published.
+export async function getStaticPaths() {
+  const parts = readSummary();
+  const pages = parts.flatMap((p) => p.pages);
+  const docs = new Map((await getCollection('docs')).map((d) => [d.id, d]));
+  return pages.map((page, i) => {
+    const id = page.path.replace(/\.md$/, '');
+    const doc = docs.get(id);
+    if (!doc) throw new Error(`SUMMARY.md lists ${page.path}, which is not in docs/`);
+    return {
+      params: { slug: id === 'introduction' ? undefined : id },
+      props: { doc, page, parts, prev: pages[i - 1], next: pages[i + 1] },
+    };
+  });
+}
+
+const { doc, page, parts, prev, next } = Astro.props;
+const { Content } = await render(doc);
+const title = doc.body?.match(/^#\s+(.+)$/m)?.[1] ?? page.title;
+---
+<Base title={`${title} · VajraDB docs`} section="docs">
+<div class="docs-layout">
+  <nav class="sidebar" aria-label="Documentation">
+    {parts.map((part) => (
+      <>
+        {part.title && <h2>{part.title}</h2>}
+        <ul>
+          {part.pages.map((p) => (
+            <li><a href={p.href} aria-current={p.href === page.href ? 'page' : undefined}>{p.title}</a></li>
+          ))}
+        </ul>
+      </>
+    ))}
+  </nav>
+  <main class="doc">
+    <article class="prose"><Content /></article>
+    <nav class="pager" aria-label="Previous and next page">
+      {prev && <a href={prev.href}><span>← previous</span>{prev.title}</a>}
+      {next && <a class="next" href={next.href}><span>next →</span>{next.title}</a>}
+    </nav>
+    <p class="edit"><a href={`${REPO_URL}/edit/main/docs/${page.path}`}>edit this page on GitHub</a></p>
+  </main>
+</div>
+</Base>

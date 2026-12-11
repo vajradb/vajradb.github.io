@@ -1,0 +1,54 @@
+name: Deploy
+
+# The site renders the main repo's docs/, so it is rebuilt when either repo changes:
+# on a push here, daily to pick up docs changes, or by hand (or by a "docs" dispatch from the main repo).
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "17 5 * * *"
+  workflow_dispatch:
+  repository_dispatch:
+    types: [docs]
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  # Build and deploy are separate jobs, as in the main repo's docs workflow: deploying in the job that
+  # uploaded the site sometimes runs before the upload is listed, and fails finding no site.
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: vajradb/vajradb
+          path: vajradb-src
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+        env:
+          VAJRADB_REPO: ${{ github.workspace }}/vajradb-src
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

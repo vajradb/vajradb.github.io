@@ -1,39 +1,13 @@
-<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>VajraDB: open-source time-series historian</title>
-<meta name="description" content="VajraDB is an open-source time-series historian for industrial data. Store the signal. Bound the error.">
-<meta property="og:title" content="VajraDB">
-<meta property="og:description" content="Store the signal. Bound the error.">
-<meta property="og:image" content="https://vajradb.github.io/vajradb/assets/social-preview.png">
-<meta name="twitter:card" content="summary_large_image">
-<!-- The logo lives in the main repo; its docs workflow publishes assets/ under /vajradb/. -->
-<link rel="icon" href="/vajradb/assets/logo-small.svg" type="image/svg+xml">
-<link rel="icon" href="/vajradb/assets/logo-small.png" type="image/png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap">
-<link rel="stylesheet" href="/style.css">
-</head>
-<body>
-<div class="wrap">
-
-<header>
-  <a class="brand" href="/"><img src="/vajradb/assets/logo-small.svg" alt="">VajraDB</a>
-  <nav>
-    <a href="/docs/">[ docs ]</a>
-    <a href="https://github.com/vajradb/vajradb">[ github ]</a>
-  </nav>
-</header>
-
+---
+import Base from '../layouts/Base.astro';
+---
+<Base title="VajraDB: open-source time-series historian">
 <main>
 <section class="hero">
   <h1>Store the signal. Bound the error.</h1>
   <p class="lede">Open source industrial data infrastructure. One series per tag, compressed to the error each tag allows, in open files.</p>
   <div class="actions">
-    <a class="btn btn-primary" href="/docs/?p=user/install.html">&gt; install</a>
+    <a class="btn btn-primary" href="/docs/user/install/">&gt; install</a>
     <a class="btn btn-ghost" href="/docs/">docs</a>
     <a class="btn btn-ghost" href="https://github.com/vajradb/vajradb">github</a>
   </div>
@@ -56,22 +30,14 @@
 </figure>
 
 <section class="docs" aria-label="Documentation">
-  <a href="/docs/?p=user/getting-started.html"><span class="path">/docs/getting-started</span><strong>First tag, first query</strong><span>From install to a stored reading and a query.</span></a>
-  <a href="/docs/?p=user/mqtt.html"><span class="path">/docs/mqtt</span><strong>MQTT connector</strong><span>Unified Namespace topics and Sparkplug B.</span></a>
-  <a href="/docs/?p=user/opcua.html"><span class="path">/docs/opcua</span><strong>OPC UA connector</strong><span>Subscribe to nodes, keep their status codes.</span></a>
-  <a href="/docs/?p=user/sql.html"><span class="path">/docs/sql</span><strong>SQL</strong><span>Historian queries over Arrow Flight SQL.</span></a>
-  <a href="/docs/?p=user/mcp.html"><span class="path">/docs/mcp</span><strong>AI agents</strong><span>Let an agent find tags and run queries over MCP.</span></a>
-  <a href="/docs/?p=compression.html"><span class="path">/docs/compression</span><strong>The codecs and their bound</strong><span>What is kept, why, and measured results.</span></a>
+  <a href="/docs/user/getting-started/"><span class="path">/docs/getting-started</span><strong>First tag, first query</strong><span>From install to a stored reading and a query.</span></a>
+  <a href="/docs/user/mqtt/"><span class="path">/docs/mqtt</span><strong>MQTT connector</strong><span>Unified Namespace topics and Sparkplug B.</span></a>
+  <a href="/docs/user/opcua/"><span class="path">/docs/opcua</span><strong>OPC UA connector</strong><span>Subscribe to nodes, keep their status codes.</span></a>
+  <a href="/docs/user/sql/"><span class="path">/docs/sql</span><strong>SQL</strong><span>Historian queries over Arrow Flight SQL.</span></a>
+  <a href="/docs/user/mcp/"><span class="path">/docs/mcp</span><strong>AI agents</strong><span>Let an agent find tags and run queries over MCP.</span></a>
+  <a href="/docs/compression/"><span class="path">/docs/compression</span><strong>The codecs and their bound</strong><span>What is kept, why, and measured results.</span></a>
 </section>
 
 <p class="status"><span class="amber">RELEASE</span> 0.x — expect changes between releases · <a href="https://github.com/vajradb/vajradb/releases/latest">latest release</a> · <a href="https://github.com/vajradb/vajradb/blob/main/CHANGELOG.md">changelog</a></p>
 </main>
-
-<footer>
-  <span>vajradb · apache-2.0</span>
-  <a href="https://github.com/vajradb">github.com/vajradb</a>
-</footer>
-
-</div>
-</body>
-</html>
+</Base>
