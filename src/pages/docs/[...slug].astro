@@ -27,6 +27,8 @@ const title = doc.body?.match(/^#\s+(.+)$/m)?.[1] ?? page.title;
 <Base title={`${title} · VajraDB docs`} section="docs">
 <div class="docs-layout">
   <nav class="sidebar" aria-label="Documentation">
+    <details open>
+    <summary>docs</summary>
     {parts.map((part) => (
       <>
         {part.title && <h2>{part.title}</h2>}
@@ -37,6 +39,7 @@ const title = doc.body?.match(/^#\s+(.+)$/m)?.[1] ?? page.title;
         </ul>
       </>
     ))}
+    </details>
   </nav>
   <main class="doc">
     <article class="prose"><Content /></article>
@@ -67,10 +70,14 @@ const title = doc.body?.match(/^#\s+(.+)$/m)?.[1] ?? page.title;
     links.forEach((a, j) => (j === i ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')));
   };
   if (links.length) { addEventListener('scroll', mark, { passive: true }); mark(); }
-  // On narrow screens the menu sits above the page, folded; fold it again after a jump.
-  const fold = document.querySelector<HTMLDetailsElement>('.toc details');
-  const narrow = matchMedia('(max-width: 1180px)');
-  if (fold && narrow.matches) fold.open = false;
-  links.forEach((a) => a.addEventListener('click', () => { if (fold && narrow.matches) fold.open = false; }));
+  // On narrow screens the menus sit above the page, folded; fold the section menu again after a jump.
+  const fold = (sel: string, width: number) => {
+    const d = document.querySelector<HTMLDetailsElement>(sel);
+    const narrow = matchMedia(`(max-width: ${width}px)`);
+    if (d && narrow.matches) d.open = false;
+    d?.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => { if (narrow.matches) d.open = false; }));
+  };
+  fold('.toc details', 1180);
+  fold('.sidebar details', 720);
 </script>
 </Base>
