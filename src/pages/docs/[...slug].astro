@@ -20,7 +20,8 @@ export async function getStaticPaths() {
 }
 
 const { doc, page, parts, prev, next } = Astro.props;
-const { Content } = await render(doc);
+const { Content, headings } = await render(doc);
+const toc = headings.filter((h) => h.depth === 2 || h.depth === 3);
 const title = doc.body?.match(/^#\s+(.+)$/m)?.[1] ?? page.title;
 ---
 <Base title={`${title} · VajraDB docs`} section="docs">
@@ -45,5 +46,24 @@ const title = doc.body?.match(/^#\s+(.+)$/m)?.[1] ?? page.title;
     </nav>
     <p class="edit"><a href={`${REPO_URL}/edit/main/docs/${page.path}`}>edit this page on GitHub</a></p>
   </main>
+  {toc.length > 0 && (
+    <nav class="toc" aria-label="On this page">
+      <h2>on this page</h2>
+      <ul>
+        {toc.map((h) => <li class={`d${h.depth}`}><a href={`#${h.slug}`}>{h.text}</a></li>)}
+      </ul>
+    </nav>
+  )}
 </div>
+<script>
+  // Mark the section being read: the last heading above the sticky header's edge.
+  const links = [...document.querySelectorAll<HTMLAnchorElement>('.toc a')];
+  const heads = links.map((a) => document.getElementById(decodeURIComponent(a.hash.slice(1))));
+  const mark = () => {
+    let i = 0;
+    heads.forEach((h, j) => { if (h && h.getBoundingClientRect().top < 120) i = j; });
+    links.forEach((a, j) => (j === i ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')));
+  };
+  if (links.length) { addEventListener('scroll', mark, { passive: true }); mark(); }
+</script>
 </Base>
