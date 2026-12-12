@@ -115,6 +115,7 @@ summary::-webkit-details-marker { display: none; }
 .prose ul, .prose ol { padding-left: 24px; }
 .prose li + li { margin-top: 4px; }
 .prose hr { border: 0; border-top: 1px solid var(--line); }
+.prose img { max-width: 100%; height: auto; border: 1px solid var(--line); }
 
 .pager { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--line); font-size: 14px; }
 .pager a { display: flex; flex-direction: column; gap: 4px; padding: 12px 16px; border: 1px solid var(--line); color: var(--bright); text-decoration: none; }
