@@ -48,10 +48,12 @@ const title = doc.body?.match(/^#\s+(.+)$/m)?.[1] ?? page.title;
   </main>
   {toc.length > 0 && (
     <nav class="toc" aria-label="On this page">
-      <h2>on this page</h2>
-      <ul>
-        {toc.map((h) => <li class={`d${h.depth}`}><a href={`#${h.slug}`}>{h.text}</a></li>)}
-      </ul>
+      <details open>
+        <summary>on this page</summary>
+        <ul>
+          {toc.map((h) => <li class={`d${h.depth}`}><a href={`#${h.slug}`}>{h.text}</a></li>)}
+        </ul>
+      </details>
     </nav>
   )}
 </div>
@@ -65,5 +67,10 @@ const title = doc.body?.match(/^#\s+(.+)$/m)?.[1] ?? page.title;
     links.forEach((a, j) => (j === i ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')));
   };
   if (links.length) { addEventListener('scroll', mark, { passive: true }); mark(); }
+  // On narrow screens the menu sits above the page, folded; fold it again after a jump.
+  const fold = document.querySelector<HTMLDetailsElement>('.toc details');
+  const narrow = matchMedia('(max-width: 1180px)');
+  if (fold && narrow.matches) fold.open = false;
+  links.forEach((a) => a.addEventListener('click', () => { if (fold && narrow.matches) fold.open = false; }));
 </script>
 </Base>
