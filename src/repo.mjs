@@ -1,4 +1,4 @@
-// The docs and the logo are written in the main repo (vajradb/vajradb) and only read here.
+// The docs and the logo are copied to the public repo (vajradb/vajradb) from the private source and only read here.
 // Locally that is a sibling checkout; CI checks it out and sets VAJRADB_REPO.
 import { readFileSync } from 'node:fs';
 import { dirname, relative, resolve } from 'node:path';

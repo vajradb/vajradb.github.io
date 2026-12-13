@@ -47,7 +47,7 @@ const title = doc.body?.match(/^#\s+(.+)$/m)?.[1] ?? page.title;
       {prev && <a href={prev.href}><span>← previous</span>{prev.title}</a>}
       {next && <a class="next" href={next.href}><span>next →</span>{next.title}</a>}
     </nav>
-    <p class="edit"><a href={`${REPO_URL}/edit/main/docs/${page.path}`}>edit this page on GitHub</a></p>
+    <p class="edit"><a href={`${REPO_URL}/issues/new?title=${encodeURIComponent(`Docs: ${page.title}`)}`}>report a problem with this page</a></p>
   </main>
   {toc.length > 0 && (
     <nav class="toc" aria-label="On this page">

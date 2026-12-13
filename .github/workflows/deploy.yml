@@ -1,6 +1,6 @@
 name: Deploy
 
-# The site renders the main repo's docs/, so it is rebuilt when either repo changes:
+# The site renders the public repo's docs/ (copied there from the private source), so it is rebuilt when either repo changes:
 # on a push here, daily to pick up docs changes, or by hand (or by a "docs" dispatch from the main repo).
 on:
   push:
