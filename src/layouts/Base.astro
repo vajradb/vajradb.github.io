@@ -39,5 +39,11 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
   <a href="https://github.com/vajradb">github.com/vajradb</a>
 </footer>
 </div>
+<script>
+  // Links to other sites, in the pages and in the docs, open in a new tab.
+  for (const a of document.querySelectorAll<HTMLAnchorElement>('a[href^="http"]')) {
+    if (a.host !== location.host) { a.target = '_blank'; a.rel = 'noopener'; }
+  }
+</script>
 </body>
 </html>
