@@ -17,11 +17,14 @@ import Base from '../layouts/Base.astro';
 
 <div class="showcase">
 <!-- ponytail: figures from the user guide's sizing page; update both together -->
+<div class="numbers">
 <section class="figures" aria-label="Measured figures">
   <div><strong>2.5 MB</strong><span>per tag per year: a one-second tag, stored to its bound</span></div>
   <div><strong>1 million</strong><span>tags on one server in about 2 GB of memory, measured over a week of writes</span></div>
   <div><strong>Every value</strong><span>answered within its tag's error bound, guaranteed</span></div>
 </section>
+<p class="measured"><a href="/docs/user/sizing/">How we measured, and how to size your own</a></p>
+</div>
 <figure>
   <div class="bar"><span><span class="teal">●</span> TAG  plant/line2/TI-101   (illustration)</span><span>MODE bounded · INTERP linear</span></div>
   <div class="plot">
@@ -36,7 +39,6 @@ import Base from '../layouts/Base.astro';
   <figcaption class="bar"><span><span class="teal">—</span> raw</span><span><span class="teal">▒</span> ±dev band</span><span><span class="amber">●—</span> stored</span></figcaption>
 </figure>
 </div>
-<p class="measured"><a href="/docs/user/sizing/">How we measured, and how to size your own</a></p>
 
 <section class="docs" aria-label="Documentation">
   <a href="/docs/user/getting-started/"><span class="path">/docs/getting-started</span><strong>First tag, first query</strong><span>From install to a stored reading and a query.</span></a>
