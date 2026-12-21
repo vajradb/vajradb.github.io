@@ -69,6 +69,8 @@ footer a { color: var(--faint); text-decoration: none; }
 .flow .core > span:not(.label) { font-family: var(--sans); font-size: 15px; color: var(--muted); }
 .flow .arrow { align-self: center; height: 2px; background: var(--amber); position: relative; }
 .flow .arrow::after { content: ""; position: absolute; right: -1px; top: -4px; border: 5px solid transparent; border-left: 7px solid var(--amber); border-right: 0; }
+/* Some clients write as well as read: a head at each end. */
+.flow .arrow.both::before { content: ""; position: absolute; left: -1px; top: -4px; border: 5px solid transparent; border-right: 7px solid var(--amber); border-left: 0; }
 .shot { margin-top: 24px; }
 .shot .bar a { color: var(--amber); text-decoration: none; }
 .next { margin: 28px 0 0; font-size: 14px; color: var(--muted); }
@@ -82,6 +84,7 @@ footer a { color: var(--faint); text-decoration: none; }
   .flow { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 28px auto 28px auto; }
   .flow .arrow { justify-self: center; width: 2px; height: 100%; }
   .flow .arrow::after { right: -4px; top: auto; bottom: -1px; border: 5px solid transparent; border-top: 7px solid var(--amber); border-bottom: 0; }
+  .flow .arrow.both::before { left: -4px; top: -1px; border: 5px solid transparent; border-bottom: 7px solid var(--amber); border-top: 0; }
 }
 
 header nav a[aria-current="page"] { color: var(--amber); }

@@ -40,14 +40,13 @@ import Base from '../layouts/Base.astro';
 </figure>
 </div>
 
-<!-- ponytail: the connectors and readers the user guide documents; add one here when the guide does -->
+<!-- ponytail: the connectors and clients the user guide documents; add one here when the guide does -->
 <section class="flow" aria-label="How data moves through VajraDB">
   <div class="stage">
-    <span class="label">in</span>
+    <span class="label">collect</span>
     <a href="/docs/user/mqtt/">MQTT · Sparkplug B</a>
     <a href="/docs/user/opcua/">OPC UA</a>
     <a href="/docs/user/modbus/">Modbus</a>
-    <a href="/docs/user/server/">HTTP</a>
   </div>
   <span class="arrow" aria-hidden="true"></span>
   <div class="stage core">
@@ -56,14 +55,15 @@ import Base from '../layouts/Base.astro';
     <span>one series per tag, kept to its error bound</span>
     <a href="/docs/user/data-on-disk/">Vortex · Parquet files</a>
   </div>
-  <span class="arrow" aria-hidden="true"></span>
+  <span class="arrow both" aria-hidden="true"></span>
   <div class="stage">
-    <span class="label">out</span>
+    <span class="label">use</span>
     <a href="/docs/user/sql/">SQL</a>
     <a href="/docs/user/grafana/">Grafana</a>
     <a href="/docs/user/python/">Python</a>
     <a href="/docs/user/mcp/">AI agents · MCP</a>
     <a href="/docs/user/web/">web page</a>
+    <a href="/docs/user/server/">HTTP API</a>
   </div>
 </section>
 
