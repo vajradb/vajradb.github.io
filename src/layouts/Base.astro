@@ -33,7 +33,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <button class="search-open" type="button" aria-controls="search" aria-expanded="false" title="Search the docs (/)">[ search ]</button>
     <a href="https://github.com/vajradb/vajradb">[ github ]</a>
   </nav>
-  <div id="search" class="search" role="search" hidden></div>
+  <div id="search" class="search" role="search" hidden><button class="search-close" type="button" title="Close (Esc); the results stay for next time">[ close ]</button></div>
 </header>
 <slot />
 <footer>
@@ -71,6 +71,14 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     if (open) { await load().catch(() => {}); box.querySelector('input')?.focus(); }
   };
   button.addEventListener('click', () => show(box.hidden));
+  // Closing only hides the box: the query and its results are there when it opens again.
+  box.querySelector('.search-close')!.addEventListener('click', () => { show(false); button.focus(); });
+  addEventListener('click', (e) => {
+    const t = e.target as Element;
+    if (!box.hidden && !box.contains(t) && !button.contains(t)) show(false);
+  });
+  // A result on this page only scrolls to it: close the box so the section shows.
+  box.addEventListener('click', (e) => { if ((e.target as Element).closest('a')) show(false); });
   addEventListener('keydown', (e) => {
     const typing = e.target instanceof HTMLElement && e.target.closest('input, textarea, select, [contenteditable]');
     if (e.key === '/' && !typing && box.hidden) { e.preventDefault(); show(true); }

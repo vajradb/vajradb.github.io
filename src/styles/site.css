@@ -173,3 +173,7 @@ summary::-webkit-details-marker { display: none; }
 .search input, .search button { color: var(--bright); font-family: var(--mono); }
 .search button { background: var(--panel); border: 1px solid var(--line-strong); }
 .search input::placeholder { color: var(--muted); }
+.search { position: relative; }
+.search-close { position: absolute; top: 16px; right: 0; z-index: 1; background: none !important; border: 0 !important; color: var(--muted) !important; font: inherit; cursor: pointer; padding: 6px 10px; }
+.search-close:hover { color: var(--amber) !important; }
+.search .pagefind-ui__form { margin-right: 96px; }
