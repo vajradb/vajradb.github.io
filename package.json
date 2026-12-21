@@ -4,12 +4,15 @@
   "type": "module",
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build",
+    "build": "astro build && pagefind --site dist",
     "preview": "astro preview"
   },
   "dependencies": {
     "@astrojs/markdown-satteri": "^0.5.0",
     "@astrojs/sitemap": "^3.7.7",
     "astro": "^7.5.0"
+  },
+  "devDependencies": {
+    "pagefind": "^1.6.0"
   }
 }

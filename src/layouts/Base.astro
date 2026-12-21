@@ -30,8 +30,10 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
   <a class="brand" href="/"><img src="/assets/logo-small.svg" alt="">VajraDB</a>
   <nav>
     <a href="/docs/" aria-current={section === 'docs' ? 'page' : undefined}>[ docs ]</a>
+    <button class="search-open" type="button" aria-controls="search" aria-expanded="false" title="Search the docs (/)">[ search ]</button>
     <a href="https://github.com/vajradb/vajradb">[ github ]</a>
   </nav>
+  <div id="search" class="search" role="search" hidden></div>
 </header>
 <slot />
 <footer>
@@ -44,6 +46,36 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
   for (const a of document.querySelectorAll<HTMLAnchorElement>('a[href^="http"]')) {
     if (a.host !== location.host) { a.target = '_blank'; a.rel = 'noopener'; }
   }
+  // Search the docs: Pagefind's index, built with the site (dist/pagefind), loaded on first use
+  // and run in the browser; nothing is sent anywhere.
+  const box = document.getElementById('search')!;
+  const button = document.querySelector<HTMLButtonElement>('.search-open')!;
+  let ready: Promise<void> | undefined;
+  const load = () => (ready ??= new Promise((resolve, reject) => {
+    const css = document.createElement('link');
+    css.rel = 'stylesheet';
+    css.href = '/pagefind/pagefind-ui.css';
+    document.head.append(css);
+    const js = document.createElement('script');
+    js.src = '/pagefind/pagefind-ui.js';
+    js.onload = () => {
+      new (window as any).PagefindUI({ element: '#search', showImages: false, showSubResults: true, resetStyles: false });
+      resolve();
+    };
+    js.onerror = () => { box.textContent = 'Search is not available here.'; reject(); };
+    document.head.append(js);
+  }));
+  const show = async (open: boolean) => {
+    box.hidden = !open;
+    button.setAttribute('aria-expanded', String(open));
+    if (open) { await load().catch(() => {}); box.querySelector('input')?.focus(); }
+  };
+  button.addEventListener('click', () => show(box.hidden));
+  addEventListener('keydown', (e) => {
+    const typing = e.target instanceof HTMLElement && e.target.closest('input, textarea, select, [contenteditable]');
+    if (e.key === '/' && !typing && box.hidden) { e.preventDefault(); show(true); }
+    else if (e.key === 'Escape' && !box.hidden) { show(false); button.focus(); }
+  });
 </script>
 </body>
 </html>
