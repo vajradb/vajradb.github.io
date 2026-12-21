@@ -40,14 +40,39 @@ import Base from '../layouts/Base.astro';
 </figure>
 </div>
 
-<section class="docs" aria-label="Documentation">
-  <a href="/docs/user/getting-started/"><span class="path">/docs/getting-started</span><strong>First tag, first query</strong><span>From install to a stored reading and a query.</span></a>
-  <a href="/docs/user/mqtt/"><span class="path">/docs/mqtt</span><strong>MQTT connector</strong><span>Unified Namespace topics and Sparkplug B.</span></a>
-  <a href="/docs/user/opcua/"><span class="path">/docs/opcua</span><strong>OPC UA connector</strong><span>Subscribe to nodes, keep their status codes.</span></a>
-  <a href="/docs/user/sql/"><span class="path">/docs/sql</span><strong>SQL</strong><span>Historian queries over Arrow Flight SQL.</span></a>
-  <a href="/docs/user/mcp/"><span class="path">/docs/mcp</span><strong>AI agents</strong><span>Let an agent find tags and run queries over MCP.</span></a>
-  <a href="/docs/user/tags/"><span class="path">/docs/tags</span><strong>Tags and their bound</strong><span>What the error bound guarantees, and how to choose it.</span></a>
+<!-- ponytail: the connectors and readers the user guide documents; add one here when the guide does -->
+<section class="flow" aria-label="How data moves through VajraDB">
+  <div class="stage">
+    <span class="label">in</span>
+    <a href="/docs/user/mqtt/">MQTT · Sparkplug B</a>
+    <a href="/docs/user/opcua/">OPC UA</a>
+    <a href="/docs/user/modbus/">Modbus</a>
+    <a href="/docs/user/server/">HTTP</a>
+  </div>
+  <span class="arrow" aria-hidden="true"></span>
+  <div class="stage core">
+    <span class="label">store</span>
+    <strong>vajradb-server</strong>
+    <span>one series per tag, kept to its error bound</span>
+    <a href="/docs/user/data-on-disk/">Vortex · Parquet files</a>
+  </div>
+  <span class="arrow" aria-hidden="true"></span>
+  <div class="stage">
+    <span class="label">out</span>
+    <a href="/docs/user/sql/">SQL</a>
+    <a href="/docs/user/grafana/">Grafana</a>
+    <a href="/docs/user/python/">Python</a>
+    <a href="/docs/user/mcp/">AI agents · MCP</a>
+    <a href="/docs/user/web/">web page</a>
+  </div>
 </section>
+
+<figure class="shot">
+  <div class="bar"><span><span class="teal">●</span> WEB PAGE  built into the server</span><a href="/docs/user/web/">tour the web page →</a></div>
+  <img src="/images/web-trend.png" width="1280" height="800" loading="lazy" alt="VajraDB's web page: a tag chosen in the tag tree, its current value and quality, and its trend over six hours">
+</figure>
+
+<p class="next"><span class="teal">next:</span> <a href="/docs/user/getting-started/">first tag, first query →</a> · <a href="/docs/user/tags/">tags and their bound →</a></p>
 
 <p class="status"><span class="amber">RELEASE</span> 0.x — expect changes between releases · <a href="https://github.com/vajradb/vajradb/releases/latest">latest release</a> · <a href="https://github.com/vajradb/vajradb/releases">release notes</a></p>
 </main>
