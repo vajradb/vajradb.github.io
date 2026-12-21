@@ -1,5 +1,39 @@
 ---
 import Base from '../layouts/Base.astro';
+
+// ponytail: the connectors and clients the user guide documents; add one here when the guide does.
+// `writes`: the client can write as well as read, so signals run both ways on its nerve.
+const collect = [
+  { t: 'MQTT · Sparkplug B', href: '/docs/user/mqtt/' },
+  { t: 'OPC UA', href: '/docs/user/opcua/' },
+  { t: 'Modbus', href: '/docs/user/modbus/' },
+];
+const use = [
+  { t: 'SQL', href: '/docs/user/sql/' },
+  { t: 'Grafana', href: '/docs/user/grafana/' },
+  { t: 'Python', href: '/docs/user/python/', writes: true },
+  { t: 'AI agents · MCP', href: '/docs/user/mcp/', writes: true },
+  { t: 'web page', href: '/docs/user/web/' },
+  { t: 'HTTP API', href: '/docs/user/server/', writes: true },
+];
+const files = { t: 'open-format archive', href: '/docs/user/data-on-disk/' };
+
+// Two drawings from the same lists: wide (plant left, use right) and tall (plant on top) for phones.
+const wide = {
+  w: 960, h: 440, hub: [480, 215],
+  collect: collect.map((n, i) => ({ ...n, x: 170, y: 120 + i * 100, d: `M170,${120 + i * 100} C300,${120 + i * 100} 300,215 410,215`, lx: 154, ly: 120 + i * 100 + 5, anchor: 'end' })),
+  use: use.map((n, i) => ({ ...n, x: 790, y: 65 + i * 60, d: `M550,215 C660,215 660,${65 + i * 60} 790,${65 + i * 60}`, lx: 806, ly: 65 + i * 60 + 5, anchor: 'start' })),
+  files: { x: 480, y: 372, d: 'M480,285 L480,365', lx: 480, ly: 404, anchor: 'middle' },
+  heads: [{ t: 'COLLECT', x: 154, y: 64, anchor: 'end' }, { t: 'USE', x: 806, y: 24, anchor: 'start' }],
+};
+const tall = {
+  w: 460, h: 760, hub: [230, 250],
+  collect: collect.map((n, i) => ({ ...n, x: 75 + i * 155, y: 70, d: `M${75 + i * 155},70 C${75 + i * 155},140 230,120 230,180`, lx: 75 + i * 155, ly: 46, anchor: 'middle' })),
+  // A spine down the left, each client a nerve branching off it.
+  use: use.map((n, i) => ({ ...n, x: 150, y: 440 + i * 56, d: `M230,320 C230,380 60,360 60,420 L60,${440 + i * 56} L150,${440 + i * 56}`, lx: 166, ly: 440 + i * 56 + 5, anchor: 'start' })),
+  files: { x: 390, y: 250, d: 'M300,250 L354,250', lx: 390, ly: 284, anchor: 'middle', wrap: true },
+  heads: [{ t: 'COLLECT', x: 230, y: 18, anchor: 'middle' }, { t: 'USE', x: 166, y: 404, anchor: 'start' }],
+};
 ---
 <Base title="VajraDB: AI-ready industrial data infrastructure on an open-format historian foundation">
 <main>
@@ -40,32 +74,36 @@ import Base from '../layouts/Base.astro';
 </figure>
 </div>
 
-<!-- ponytail: the connectors and clients the user guide documents; add one here when the guide does -->
-<section class="flow" aria-label="How data moves through VajraDB">
-  <div class="stage">
-    <span class="label">collect</span>
-    <a href="/docs/user/mqtt/">MQTT · Sparkplug B</a>
-    <a href="/docs/user/opcua/">OPC UA</a>
-    <a href="/docs/user/modbus/">Modbus</a>
-  </div>
-  <span class="arrow" aria-hidden="true"></span>
-  <div class="stage core">
-    <span class="label">store</span>
-    <strong>vajradb-server</strong>
-    <span>one series per tag, kept to its error bound</span>
-    <a href="/docs/user/data-on-disk/">Vortex · Parquet files</a>
-  </div>
-  <span class="arrow both" aria-hidden="true"></span>
-  <div class="stage">
-    <span class="label">use</span>
-    <a href="/docs/user/sql/">SQL</a>
-    <a href="/docs/user/grafana/">Grafana</a>
-    <a href="/docs/user/python/">Python</a>
-    <a href="/docs/user/mcp/">AI agents · MCP</a>
-    <a href="/docs/user/web/">web page</a>
-    <a href="/docs/user/server/">HTTP API</a>
-  </div>
-</section>
+<figure class="nerves">
+  <div class="bar"><span><span class="teal">●</span> SIGNALS  in from the plant, out to people, tools and agents</span></div>
+  {[['wide', wide], ['tall', tall]].map(([cls, g]: any) => (
+    <svg class={cls} viewBox={`0 0 ${g.w} ${g.h}`} role="img" aria-label="VajraDB at the centre: readings come in from MQTT, OPC UA and Modbus, are kept in an open-format archive, and go out to SQL, Grafana, Python, AI agents, the web page and the HTTP API; Python, agents and the HTTP API can write back">
+      {g.heads.map((h: any) => <text class="head" x={h.x} y={h.y} text-anchor={h.anchor}>{h.t}</text>)}
+      {g.collect.map((n: any, i: number) => (
+        <g>
+          <path class="nerve in" d={n.d} />
+          <circle class="pulse in" r="3.5"><animateMotion dur="2.8s" begin={`-${i * 0.9}s`} repeatCount="indefinite" path={n.d} /></circle>
+        </g>
+      ))}
+      {g.use.map((n: any, i: number) => (
+        <g>
+          <path class="nerve out" d={n.d} />
+          <circle class="pulse out" r="3.5"><animateMotion dur="3.2s" begin={`-${i * 0.55}s`} repeatCount="indefinite" path={n.d} /></circle>
+          {n.writes && <circle class="pulse in" r="3.5"><animateMotion dur="3.2s" begin={`-${1.6 + i * 0.55}s`} repeatCount="indefinite" keyPoints="1;0" keyTimes="0;1" calcMode="linear" path={n.d} /></circle>}
+        </g>
+      ))}
+      <path class="nerve store" d={g.files.d} />
+      <circle class="hub-ring" cx={g.hub[0]} cy={g.hub[1]} r="82" />
+      <circle class="hub" cx={g.hub[0]} cy={g.hub[1]} r="70" />
+      <text class="hub-name" x={g.hub[0]} y={g.hub[1] + 8} text-anchor="middle">VajraDB</text>
+      {[...g.collect, ...g.use].map((n: any) => (
+        <a href={n.href}><circle class="node" cx={n.x} cy={n.y} r="6" /><text x={n.lx} y={n.ly} text-anchor={n.anchor}>{n.t}</text></a>
+      ))}
+      <a href={files.href}>{[[-36, 1], [-18, 1], [0, 0.6], [18, 0.3]].map(([dx, o]) => <rect class="node" x={g.files.x + dx} y={g.files.y - 7} width="14" height="14" opacity={o} />)}<text x={g.files.lx} y={g.files.ly} text-anchor={g.files.anchor}>{g.files.wrap ? files.t.split(' ').map((w, i) => <tspan x={g.files.lx} dy={i ? 18 : 0}>{w}</tspan>) : files.t}</text></a>
+    </svg>
+  ))}
+  <figcaption class="bar"><span><span class="teal">●</span> from the plant, and written back</span><span><span class="amber">●</span> out to use</span></figcaption>
+</figure>
 
 <figure class="shot">
   <div class="bar"><span><span class="teal">●</span> WEB PAGE  built into the server</span><a href="/docs/user/web/">tour the web page →</a></div>

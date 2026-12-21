@@ -58,19 +58,24 @@ footer { margin-top: 72px; padding: 22px 0 40px; border-top: 1px solid var(--lin
 footer a { color: var(--faint); text-decoration: none; }
 
 /* Home: where data comes from and goes, then the real web page. */
-.flow { margin-top: 56px; display: grid; grid-template-columns: minmax(0, 1fr) 40px minmax(0, 1.2fr) 40px minmax(0, 1fr); align-items: stretch; }
-.flow .stage { display: flex; flex-direction: column; gap: 8px; padding: 22px 24px; border: 1px solid var(--line); background: var(--panel); font-size: 14px; }
-.flow .label { font-size: 12px; color: var(--teal); text-transform: uppercase; letter-spacing: 0.08em; }
-.flow .stage a { color: var(--text); text-decoration: none; }
-.flow .stage a::before { content: "› "; color: var(--teal); }
-.flow .stage a:hover { color: var(--amber); }
-.flow .core { border-color: var(--amber); justify-content: center; }
-.flow .core strong { font-size: 20px; color: var(--bright); }
-.flow .core > span:not(.label) { font-family: var(--sans); font-size: 15px; color: var(--muted); }
-.flow .arrow { align-self: center; height: 2px; background: var(--amber); position: relative; }
-.flow .arrow::after { content: ""; position: absolute; right: -1px; top: -4px; border: 5px solid transparent; border-left: 7px solid var(--amber); border-right: 0; }
-/* Some clients write as well as read: a head at each end. */
-.flow .arrow.both::before { content: ""; position: absolute; left: -1px; top: -4px; border: 5px solid transparent; border-right: 7px solid var(--amber); border-left: 0; }
+.nerves { margin-top: 56px; }
+.nerves svg { display: block; width: 100%; height: auto; padding: 8px 12px; }
+.nerves .tall { display: none; }
+.nerves .head { fill: var(--teal); font: 12px var(--mono); letter-spacing: 0.08em; }
+.nerves .nerve { fill: none; stroke-width: 1.5; }
+.nerves .nerve.in { stroke: var(--teal); stroke-opacity: 0.45; }
+.nerves .nerve.out { stroke: var(--amber); stroke-opacity: 0.4; }
+.nerves .nerve.store { stroke: var(--amber); stroke-dasharray: 4 4; }
+.nerves .pulse.in { fill: var(--teal); }
+.nerves .pulse.out { fill: var(--amber); }
+.nerves .hub { fill: var(--bg); stroke: var(--amber); stroke-width: 2; }
+.nerves .hub-ring { fill: none; stroke: var(--amber); stroke-opacity: 0.25; stroke-dasharray: 2 6; }
+.nerves .hub-name { fill: var(--bright); font: 700 22px var(--mono); }
+.nerves a text { fill: var(--text); font: 14px var(--mono); }
+.nerves a:hover text { fill: var(--amber); }
+.nerves .node { fill: var(--bg); stroke: var(--teal); stroke-width: 2; }
+.nerves a:hover .node { stroke: var(--amber); }
+@media (prefers-reduced-motion: reduce) { .nerves .pulse { display: none; } }
 .shot { margin-top: 24px; }
 .shot .bar a { color: var(--amber); text-decoration: none; }
 .next { margin: 28px 0 0; font-size: 14px; color: var(--muted); }
@@ -81,10 +86,8 @@ footer a { color: var(--faint); text-decoration: none; }
   .wrap { padding: 0 20px; }
   .hero { padding-top: 48px; }
   .docs, .showcase { grid-template-columns: minmax(0, 1fr); }
-  .flow { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 28px auto 28px auto; }
-  .flow .arrow { justify-self: center; width: 2px; height: 100%; }
-  .flow .arrow::after { right: -4px; top: auto; bottom: -1px; border: 5px solid transparent; border-top: 7px solid var(--amber); border-bottom: 0; }
-  .flow .arrow.both::before { left: -4px; top: -1px; border: 5px solid transparent; border-bottom: 7px solid var(--amber); border-top: 0; }
+  .nerves .wide { display: none; }
+  .nerves .tall { display: block; }
 }
 
 header nav a[aria-current="page"] { color: var(--amber); }
