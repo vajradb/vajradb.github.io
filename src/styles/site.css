@@ -43,7 +43,20 @@ figure { margin: 0; border: 1px solid var(--line); background: var(--panel); }
 .figures div { display: flex; flex-direction: column; justify-content: center; gap: 6px; padding: 18px 24px; background: var(--bg); }
 .figures strong { font-size: 26px; color: var(--teal); }
 .figures span { font-family: var(--sans); font-size: 15px; line-height: 1.5; color: var(--muted); }
-.measured { margin: 12px 0 0; font-size: 13px; }
+.measured { margin: 16px 0 0; font-size: 13px; }
+.numbers { margin-top: 56px; }
+.group { margin: 0 0 10px; font-size: 12px; font-weight: 400; letter-spacing: 0.08em; color: var(--teal); }
+.group span { color: var(--muted); letter-spacing: 0; }
+.group.est { margin-top: 32px; color: var(--amber); }
+.figures.grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+.figures.grid div { grid-column: span 2; }
+.figures.grid .wide { grid-column: span 3; }
+.figures .spec { font-family: var(--mono); font-style: normal; font-size: 12px; color: var(--faint); }
+.guarantee { margin: 14px 0 0; font-family: var(--sans); font-size: 15px; line-height: 1.5; color: var(--text); }
+.figures.estimated { background: none; border: 1px dashed var(--amber); }
+.figures.estimated strong { color: var(--amber); }
+.figures.estimated div + div { border-left: 1px dashed var(--amber); }
+.trace { margin-top: 32px; }
 .docs { margin-top: 56px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); }
 .docs a { display: flex; flex-direction: column; gap: 10px; padding: 26px; background: var(--bg); color: #e2e8f0; text-decoration: none; }
 .docs a:hover { background: var(--panel); color: #e2e8f0; }
@@ -86,6 +99,9 @@ footer a { color: var(--faint); text-decoration: none; }
   .wrap { padding: 0 20px; }
   .hero { padding-top: 48px; }
   .docs, .showcase { grid-template-columns: minmax(0, 1fr); }
+  .figures.grid { grid-template-columns: minmax(0, 1fr); }
+  .figures.grid div, .figures.grid .wide { grid-column: auto; }
+  .figures.estimated div + div { border-left: 0; border-top: 1px dashed var(--amber); }
   .nerves .wide { display: none; }
   .nerves .tall { display: block; }
 }
