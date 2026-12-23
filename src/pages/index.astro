@@ -52,12 +52,14 @@ const tall = {
 <!-- ponytail: figures from the user guide's sizing page and the benchmark's results (RESULTS.md, its Machines); update them together -->
 <section class="numbers" aria-label="Measured and estimated figures">
   <h2 class="group">MEASURED <span>· the public benchmark, released binaries, repeatable</span></h2>
+  <p class="profile">Tags at a plant's typical rates, from a production historian of a million tags: a reading every 25 s per tag on average, bursts of one every 3 s; written faster than real time where a figure says so.</p>
   <div class="figures grid">
-    <div><strong>1 million</strong><span>tags on one server in 2.0 GB of memory on average, over a week of writes</span><em class="spec">8 vCPUs · 32 GB · SSD — 1.5 GB on 24 cores with the data in memory</em></div>
-    <div><strong>10 million</strong><span>tags on one server in 9.0 GB of memory on average over a week of writes, 16.8 GB at its peak</span><em class="spec">16 vCPUs · 64 GB · SSD</em></div>
-    <div><strong>0.5 MB</strong><span>per tag per year: a one-second tag, stored to its bound</span><em class="spec">1,000 one-second tags for a week</em></div>
-    <div class="wide"><strong>800,000</strong><span>readings a second, sustained for a week and every reading stored</span><em class="spec">10 million tags at twice their real-time rate · 16 vCPUs · 64 GB · SSD</em></div>
-    <div class="wide"><strong>3.8 million</strong><span>readings a second taken in over HTTP while writing</span><em class="spec">the same run</em></div>
+    <div><strong>1 million</strong><span>tags on one server in 2.0 GB of memory on average, over a week of writes</span><em class="spec">written at 40× real time · 8 vCPUs · 32 GB · SSD — 1.5 GB on 24 cores with the data in memory</em></div>
+    <div><strong>10 million</strong><span>tags on one server in 9.0 GB of memory on average over a week of writes, 16.8 GB at its peak</span><em class="spec">written at twice real time · 16 vCPUs · 64 GB · SSD</em></div>
+    <div><strong>89 GB</strong><span>on disk for that week: 242 billion readings at 0.37 bytes each, catalog included</span><em class="spec">the same run</em></div>
+    <div><strong>0.5 MB</strong><span>per tag per year: a one-second tag, stored to its bound</span><em class="spec">a reading every second · 36 MB the same tag stored lossless · 1,000 such tags for a week</em></div>
+    <div><strong>800,000</strong><span>readings a second, sustained for a week and every reading stored</span><em class="spec">10 million tags at twice real time, a reading every 12.5 s each · 16 vCPUs · 64 GB · SSD</em></div>
+    <div><strong>3.8 million</strong><span>readings a second taken in over HTTP while writing</span><em class="spec">the same run</em></div>
   </div>
   <p class="guarantee"><span class="teal">✓</span> Every value answered within its tag's error bound: guaranteed, and checked on every run (0 of 58.8 million readings outside it in the 10 million tag week).</p>
   <h2 class="group est">ESTIMATED <span>· extrapolated, not yet measured</span></h2>
@@ -65,6 +67,7 @@ const tall = {
     <div><strong>~30 million</strong><span>tags on the same server, limited by memory</span><em class="spec">16 vCPUs · 64 GB · from the 10 million tag week</em></div>
     <div><strong>~1.2 million</strong><span>readings a second sustained in real time, every reading stored</span><em class="spec">30 million tags at their real-time rate, a reading every 25 s each</em></div>
     <div><strong>~3.8 million</strong><span>readings a second taken in over HTTP while writing</span><em class="spec">as measured at 10 million tags</em></div>
+    <div><strong>~4.6 TB</strong><span>on disk a year for 10 million tags, about 13 GB a day</span><em class="spec">a reading every 25 s each · from the 10 million tag week</em></div>
   </div>
   <p class="measured"><a href="/docs/user/sizing/">How we measured, and how to size your own</a> · <a href="https://github.com/vajradb/vajradb-benchmarks/blob/main/results/0.7.5/README.md#a-week-of-107-tags-on-a-rented-server-2026-12-19-to-2026-12-22">the 10 million tag week</a> · <a href="https://github.com/vajradb/vajradb-benchmarks/blob/main/RESULTS.md#machines">the machines</a></p>
 </section>
