@@ -146,6 +146,10 @@ const tall = {
       <div><strong>5 of 5</strong><span>lookup questions answered right over MCP by each of three open-weight models, 4B to 20B, in both goose and opencode, with no GPU</span><em class="spec">models run 2026-12-26 · 0.12.0 · 16 vCPUs · 64 GB · explaining a cause: 3 of 6 right, so check the numbers</em></div>
       <div><strong>26 s to 2.3 min</strong><span>a question for the smallest, Qwen 3.5 4B, on the server's CPU alone</span><em class="spec">models run 2026-12-26 · one try a question</em></div>
     </div></div>
+    <div class="cell est"><p class="kind">estimated</p><div class="figures estimated two">
+      <div><strong>~30 to 55</strong><span>questions an hour without a GPU, asked one at a time, by a model of 4B to 20B on 8 cores and 32 GB of memory</span><em class="spec">from the models run: 3,300 to 4,600 tokens read and about 800 written a question, at 60 to 100 and 16 to 25 tokens/s</em></div>
+      <div><strong>~10 to 30 s</strong><span>a question with a GPU whose own memory holds the model: 16 GB for gpt-oss 20B</span><em class="spec">the same tokens at GPUs' published speeds, about 2,000 tokens/s read and 40 to 200 written · not tested by us</em></div>
+    </div></div>
   </div>
   <p class="measured"><a href="/docs/user/sizing/">How we measured, and how to size your own</a> · <a href="https://github.com/vajradb/vajradb-benchmarks/blob/main/results/0.7.5/README.md#a-week-of-107-tags-on-a-rented-server-2026-12-19-to-2026-12-22">the 10 million tag week</a> · <a href="https://github.com/vajradb/vajradb-benchmarks/blob/main/RESULTS.md#machines">the machines</a> · <a href="/docs/user/models/">choosing an AI model</a> · <a href="https://github.com/vajradb/vajradb-benchmarks/blob/main/results/models/2026-12-26/README.md">the models run</a></p>
 </section>
