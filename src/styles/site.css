@@ -64,6 +64,9 @@ figure { margin: 0; border: 1px solid var(--line); background: var(--panel); }
 .kind { margin: 0 0 6px; font-size: 11px; letter-spacing: 0.08em; color: var(--teal); }
 .cell.est .kind { color: var(--amber); }
 .figures.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+/* two by two: the second row's figures get a top line, the first column none on its left */
+.figures.estimated.two div:nth-child(odd) { border-left: 0; }
+.figures.estimated.two div:nth-child(n+3) { border-top: 1px dashed var(--amber); }
 .docs { margin-top: 56px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); }
 .docs a { display: flex; flex-direction: column; gap: 10px; padding: 26px; background: var(--bg); color: #e2e8f0; text-decoration: none; }
 .docs a:hover { background: var(--panel); color: #e2e8f0; }
